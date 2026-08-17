@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Jobs and Occupations — Find the Match (Instrucciones en español)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #171313;
+    --red:        #F1414D;
+    --red-deep:   #D22A36;
+    --pink:       #F8B3B8;
+    --pink-soft:  #FDE6E8;
+    --white:      #FFFFFF;
+    --gray:       #8B7F81;
+    --green:      #2FAE63;
+    --gold:       #E8A33D;
+    --r-lg: 26px;
+    --r-md: 16px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  html,body{ height:100%; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--white);
+    color:var(--ink);
+    min-height:100vh;
+    padding:36px 18px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  .bg-blob{ position:fixed; border-radius:50%; filter:blur(60px); z-index:0; opacity:0.7; }
+  .bg-blob.b1{ width:360px; height:360px; background:var(--pink-soft); top:-140px; right:-120px; }
+  .bg-blob.b2{ width:320px; height:320px; background:var(--pink-soft); bottom:-140px; left:-120px; }
+
+  .stage{ max-width:640px; margin:0 auto; position:relative; z-index:1; }
+
+  .header-row{ display:flex; align-items:center; gap:10px; margin-bottom:26px; }
+  .m1-badge{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--red); color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:16px;
+    box-shadow:0 6px 12px -4px rgba(241,65,77,0.55);
+  }
+  .m1-label{ font-family:'Poppins',sans-serif; font-weight:800; font-size:16px; color:var(--ink); }
+  .m1-label span{ color:var(--red); }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; animation:fadeUp .45s ease both; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:translateY(0); } }
+
+  /* ---------- WELCOME ---------- */
+  .welcome{ text-align:center; padding:36px 18px 10px; }
+  .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--ink); color:var(--white);
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:0.1em; text-transform:uppercase;
+    padding:9px 18px; border-radius:999px; margin-bottom:26px;
+  }
+  h1.title{
+    position:relative; display:inline-block;
+    font-family:'Poppins',sans-serif; font-weight:900;
+    font-size:clamp(28px,7.5vw,50px);
+    text-transform:uppercase; color:var(--ink);
+    letter-spacing:-0.01em; line-height:1.05; margin-bottom:22px;
+  }
+  h1.title::after{
+    content:""; position:absolute; left:2%; right:2%; bottom:-8px;
+    height:15px; background:var(--red); border-radius:8px;
+  }
+  p.lead{ font-size:17px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  p.sub-lead{ font-size:14px; color:var(--gray); margin-bottom:30px; }
+
+  .preview-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:32px; }
+  .chip-preview{
+    position:relative;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:14px;
+    background:var(--white); color:var(--ink);
+    border:2.5px solid var(--red); border-radius:14px; padding:12px 16px;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+
+  .info-box{
+    text-align:left; background:var(--pink-soft); border:2.5px dashed var(--pink);
+    border-radius:var(--r-md); padding:18px 20px; margin:0 0 34px;
+    font-size:13.5px; color:var(--ink); line-height:1.55;
+  }
+  .info-box strong{ color:var(--red-deep); }
+  .info-box ol{ margin:10px 0 0 18px; padding:0; }
+  .info-box li{ margin-bottom:4px; }
+  .info-note{ font-size:12.5px; color:var(--gray); font-style:italic; margin-top:12px; }
+
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:15px;
+    border-radius:999px; padding:17px 32px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    border:none;
+  }
+  .btn:focus-visible{ outline:3px solid var(--pink); outline-offset:3px; }
+  .btn-primary{
+    background:var(--red); color:var(--white);
+    border:3px solid var(--ink); box-shadow:4px 5px 0 var(--ink);
+    width:100%; max-width:340px;
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 7px 0 var(--ink); }
+  .btn-primary:active{ transform:translate(1px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn-primary:disabled{ background:var(--pink); border-color:var(--pink); box-shadow:none; cursor:not-allowed; transform:none; }
+
+  /* ---------- GAME STATS ROW (hearts / timer / score) ---------- */
+  .stats-row{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:16px; flex-wrap:wrap;
+  }
+  .hearts{ display:flex; gap:4px; align-items:center; }
+  .heart-icon{ width:22px; height:22px; transition:transform .25s ease; }
+  .heart-icon.lost{ animation:heartPop .5s ease; }
+  @keyframes heartPop{ 0%{ transform:scale(1); } 35%{ transform:scale(1.4) rotate(-8deg); } 100%{ transform:scale(0.001); } }
+  .timer-badge{
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:13.5px;
+    color:var(--ink); background:var(--white); border:2.5px solid var(--ink);
+    padding:7px 14px; border-radius:999px; letter-spacing:0.03em; white-space:nowrap;
+    display:flex; align-items:center; gap:6px;
+  }
+  .score-badge{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:12.5px;
+    color:var(--red); background:var(--white);
+    border:2.5px solid var(--red); padding:7px 14px; border-radius:999px; white-space:nowrap;
+  }
+  .q-count{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:0.04em; color:var(--gray); text-transform:uppercase;
+    text-align:center; margin-bottom:16px;
+  }
+
+  /* ---------- ACTIVITY CARD ---------- */
+  .card{
+    background:var(--white); border:3px solid var(--ink); border-radius:var(--r-lg);
+    box-shadow:9px 10px 0 var(--red); padding:26px 22px; margin-bottom:20px;
+  }
+  .card-label{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:14px;
+    letter-spacing:0.04em; text-transform:uppercase; color:var(--red); margin-bottom:8px;
+  }
+  .card-sub{ font-size:14px; color:var(--gray); margin-bottom:18px; }
+
+  /* ---------- PHOTO STAGE ---------- */
+  .photo-stage{
+    position:relative; width:100%; max-width:260px; aspect-ratio:1/1; margin:0 auto 20px;
+    border-radius:18px; overflow:hidden; border:3px solid var(--ink);
+    box-shadow:5px 6px 0 var(--pink); background:var(--pink-soft);
+  }
+  .photo-stage img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-stage.pop img{ animation:photoPop .4s ease both; }
+  @keyframes photoPop{ from{ opacity:0; transform:scale(1.06);} to{ opacity:1; transform:scale(1);} }
+  .photo-listen{
+    position:absolute; right:10px; bottom:10px; width:36px; height:36px; border-radius:50%;
+    border:2.5px solid var(--ink); background:var(--white); color:var(--ink); font-size:15px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .photo-listen.speaking{ animation:speakPulse .7s ease-in-out infinite; }
+  @keyframes speakPulse{ 0%,100%{ opacity:1;} 50%{ opacity:.6;} }
+
+  .prompt-line{
+    text-align:center; font-family:'Inter',sans-serif; font-weight:700; font-size:14px;
+    color:var(--ink); margin-bottom:18px;
+  }
+
+  /* ---------- WORD BANK ---------- */
+  .word-bank{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(118px,1fr));
+    gap:9px;
+  }
+  .word-bank.shake-wrong{ animation:none; }
+  .tile{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:11.5px; text-transform:uppercase;
+    letter-spacing:0.01em; text-align:center;
+    background:var(--white); color:var(--ink); border:2.5px solid var(--ink); border-radius:12px;
+    padding:13px 8px; cursor:pointer; box-shadow:2px 3px 0 var(--pink);
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease, opacity .2s ease, border-color .12s ease;
+  }
+  .tile:hover:not(:disabled){ transform:translateY(-2px); }
+  .tile:active:not(:disabled){ transform:translate(1px,1px); }
+  .tile.matched{
+    background:var(--pink-soft); border-color:var(--green); color:var(--green);
+    opacity:0.75; cursor:default; box-shadow:none;
+  }
+  .tile.matched::after{ content:' ✓'; }
+  .tile.wrong-flash{ animation:tileShake .45s ease; background:var(--red); color:var(--white); border-color:var(--ink); }
+  @keyframes tileShake{
+    10%,90%{ transform:translateX(-2px); }
+    20%,80%{ transform:translateX(4px); }
+    30%,50%,70%{ transform:translateX(-6px); }
+    40%,60%{ transform:translateX(6px); }
+  }
+  .tile:disabled{ cursor:default; }
+
+  /* ---------- RECORD YOUR VOICE ---------- */
+  .record-panel{
+    display:none; margin-top:20px; background:var(--pink-soft);
+    border:2.5px dashed var(--pink); border-radius:var(--r-md); padding:18px 18px 16px;
+  }
+  .record-panel.show{ display:block; animation:popIn .3s ease both; }
+  @keyframes popIn{ from{ opacity:0; transform:scale(.94) translateY(-4px);} to{ opacity:1; transform:scale(1) translateY(0);} }
+  .record-title{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:12.5px;
+    letter-spacing:0.05em; text-transform:uppercase; color:var(--red-deep);
+    margin-bottom:6px; display:flex; align-items:center; gap:6px;
+  }
+  .record-desc{ font-size:13px; color:var(--gray); margin-bottom:14px; line-height:1.5; }
+  .record-desc strong{ color:var(--ink); }
+  .record-controls{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .btn-sm{
+    font-size:13px; padding:10px 18px; border-radius:999px;
+    background:var(--white); color:var(--ink); border:2.5px solid var(--ink);
+    box-shadow:2.5px 3px 0 rgba(23,19,19,0.18); cursor:pointer;
+    font-family:'Inter',sans-serif; font-weight:700;
+  }
+  .btn-sm:hover{ transform:translate(-1px,-1px); box-shadow:3.5px 4px 0 rgba(23,19,19,0.18); }
+  .btn-sm:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(23,19,19,0.18); }
+  .btn-sm.recording{ background:var(--red); color:var(--white); border-color:var(--ink); animation:pulseRec 1s ease-in-out infinite; }
+  @keyframes pulseRec{ 0%,100%{ box-shadow:2.5px 3px 0 rgba(23,19,19,0.18);} 50%{ box-shadow:2.5px 3px 0 rgba(23,19,19,0.18), 0 0 0 6px rgba(241,65,77,0.25);} }
+  .record-status{ font-size:12.5px; font-weight:700; color:var(--ink); }
+  .record-audio{ margin-top:12px; width:100%; }
+  .record-verdict{
+    display:none; align-items:center; gap:8px; margin-top:12px;
+    font-family:'Inter',sans-serif; font-weight:800; font-size:13px;
+    padding:11px 16px; border-radius:var(--r-md); border:2.5px solid var(--ink);
+  }
+  .record-verdict.show{ display:flex; animation:popIn .3s ease; }
+  .record-verdict.correct{ background:var(--red); color:var(--white); }
+  .record-verdict.incorrect{ background:var(--white); color:var(--red); border-color:var(--red); }
+  .record-verdict svg{ width:16px; height:16px; flex-shrink:0; }
+
+  .action-row{ display:flex; gap:14px; margin-top:22px; }
+  .action-row .btn{ flex:1; }
+
+  /* ---------- FINAL ---------- */
+  .final-card{ text-align:center; padding:44px 30px 38px; }
+  .trophy-wrap{
+    width:84px; height:84px; margin:0 auto 20px; background:var(--red); border-radius:22px;
+    border:3px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    box-shadow:4px 5px 0 var(--pink); transform:rotate(-4deg);
+    animation:trophyPop .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .trophy-wrap.lose{ background:var(--ink); }
+  @keyframes trophyPop{ 0%{ transform:scale(0) rotate(-24deg);} 100%{ transform:scale(1) rotate(-4deg);} }
+  .trophy-wrap svg{ width:40px; height:40px; }
+  h2.final-title{ font-family:'Poppins',sans-serif; font-weight:900; text-transform:uppercase; font-size:24px; margin-bottom:6px; }
+  p.final-sub{ color:var(--gray); font-size:14px; margin-bottom:22px; }
+  .level-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:15px;
+    background:var(--pink-soft); color:var(--red-deep); border:2.5px solid var(--pink);
+    padding:10px 20px; border-radius:999px; margin-bottom:24px;
+  }
+  .final-stats-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:0 0 26px; }
+  .final-stat{ background:var(--pink-soft); border:2px solid var(--pink); border-radius:var(--r-md); padding:14px 6px; text-align:center; }
+  .final-stat-value{ font-family:'Poppins',sans-serif; font-weight:900; font-size:19px; color:var(--red); }
+  .final-stat-label{ font-family:'Inter',sans-serif; font-weight:700; font-size:9.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--gray); margin-top:2px; }
+  .final-btn-row{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .final-btn-row .btn{ width:100%; max-width:340px; }
+
+  @media (max-width:480px){
+    .card{ padding:20px 14px; }
+    .final-card{ padding:36px 18px 30px; }
+    .welcome{ padding:26px 6px 6px; }
+    .tile{ font-size:10px; padding:11px 6px; }
+    .word-bank{ grid-template-columns:repeat(auto-fill, minmax(96px,1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blob b1" aria-hidden="true"></div>
+<div class="bg-blob b2" aria-hidden="true"></div>
+
+<audio id="tts-audio" preload="none" style="display:none;"></audio>
+
+<div class="stage">
+
+  <div class="header-row">
+    <div class="m1-badge">M1</div>
+    <div class="m1-label">MODULE <span>1</span></div>
+  </div>
+
+  <!-- ============ WELCOME SCREEN ============ -->
+  <section class="screen active" id="screen-welcome">
+    <div class="welcome">
+      <div class="eyebrow-pill">✦ Find the Match</div>
+      <h1 class="title">Jobs & Occupations</h1>
+      <p class="lead">Encuentra la palabra que corresponde a cada fotografía.</p>
+      <p class="sub-lead">Tienes 3 vidas. ¡Sé rápido y no te equivoques!</p>
+
+      <div class="preview-row" aria-hidden="true">
+        <div class="chip-preview">❤️ x3</div>
+        <div class="chip-preview">⏱️ 0:00</div>
+        <div class="chip-preview">✓ 0/11</div>
+      </div>
+
+      <div class="info-box">
+        <strong>Instrucciones:</strong>
+        <ol>
+          <li>Aparecerá una <strong>fotografía</strong> de una profesión.</li>
+          <li>Toca la <strong>palabra correcta</strong> en el banco de palabras que está siempre visible.</li>
+          <li>Si aciertas, la palabra queda marcada con ✓ y podrás practicar tu pronunciación grabando tu voz.</li>
+          <li>Si te equivocas, ¡pierdes una vida! ❤️ Con 3 errores, el juego termina.</li>
+          <li>Un cronómetro mide cuánto tardas en encontrar las 11 profesiones.</li>
+          <li>Toca el ícono 🔊 en la fotografía para escuchar la palabra en inglés.</li>
+        </ol>
+        <div class="info-note">Los audios usan una voz natural en inglés americano, femenina o masculina según la persona de la fotografía.</div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start">
+        EMPEZAR
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITY SCREEN ============ -->
+  <section class="screen" id="screen-activity">
+    <div class="stats-row">
+      <div class="hearts" id="hearts-row"></div>
+      <div class="timer-badge">⏱️ <span id="timer-value">0:00</span></div>
+      <div class="score-badge">✓ <span id="score-value">0</span>/11</div>
+    </div>
+    <div class="q-count" id="q-count">ENCONTRADAS: 0 DE 11</div>
+
+    <div class="card">
+      <div class="card-label">Find the Match</div>
+      <div class="card-sub">Toca la palabra del banco que corresponda a la fotografía.</div>
+
+      <div class="photo-stage pop" id="photo-stage">
+        <img id="photo-img" src="" alt="">
+        <button type="button" class="photo-listen" id="photo-listen" aria-label="Escuchar palabra">🔊</button>
+      </div>
+      <p class="prompt-line">¿Qué profesión muestra la foto?</p>
+
+      <div class="word-bank" id="word-bank"></div>
+
+      <div class="record-panel" id="record-panel">
+        <div class="record-title">🎤 Practica la pronunciación</div>
+        <div class="record-desc">¡Correcto! Di en voz alta: <strong id="record-word">—</strong>. Grábate y escúchate.</div>
+        <div class="record-controls">
+          <button class="btn-sm" id="btn-record" type="button">● Grabar mi voz</button>
+          <span class="record-status" id="record-status"></span>
+        </div>
+        <audio class="record-audio" id="record-audio" controls style="display:none;"></audio>
+        <div class="record-verdict" id="record-verdict"></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="btn-continue">SIGUIENTE
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCREEN ============ -->
+  <section class="screen" id="screen-final">
+    <div class="card final-card">
+      <div class="trophy-wrap" id="trophy-wrap">
+        <svg id="trophy-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0V4z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 5H4a1 1 0 00-1 1v1a4 4 0 004 4M17 5h3a1 1 0 011 1v1a4 4 0 01-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="final-title" id="final-title">¡Encontraste todas las profesiones!</h2>
+      <p class="final-sub" id="final-sub">Completaste el banco de 11 palabras.</p>
+
+      <div class="level-badge" id="level-badge">🌱 Principiante</div>
+
+      <div class="final-stats-grid">
+        <div class="final-stat">
+          <div class="final-stat-value" id="final-time">0:00</div>
+          <div class="final-stat-label">Tiempo</div>
+        </div>
+        <div class="final-stat">
+          <div class="final-stat-value" id="final-found">0/11</div>
+          <div class="final-stat-label">Encontradas</div>
+        </div>
+        <div class="final-stat">
+          <div class="final-stat-value" id="final-voice">0/11</div>
+          <div class="final-stat-label">Pronunciación</div>
+        </div>
+      </div>
+
+      <div class="final-btn-row">
+        <button class="btn btn-primary" id="btn-retry">JUGAR DE NUEVO</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+
+  /* ---- 11-word bank for the Wordwall "Jobs and occupations" resource (15250719), whose
+     screenshots show the "Find the match" template ACTIVE (countdown/elapsed timer, 3
+     hearts, checkmark score, "Tap the matching tile" instruction, a central photo that
+     changes each round, and a fixed row of 11 word tiles: doctor, cook, dancer, actor,
+     hairdresser, dentist, police officer, painter, fireman, businessman, singer). The
+     user's directive "Find the match." asks for that SAME mechanic shown active in the
+     screenshots this time. Mechanic: a PERSISTENT word bank (all 11 tiles always visible)
+     stays on screen for the whole game while a central photo changes each round; the
+     student taps the one matching word directly from the full bank (single tap, no
+     freshly-generated 3-option set), tiles are permanently marked ✓ once solved, wrong
+     taps cost one of 3 hearts, and an elapsed stopwatch (not a per-question countdown)
+     times the whole game — distinct from every other mechanic built this session,
+     especially jobs_quiz_vidas.html's fresh 3-option MCQ + per-question timer + lives. ---- */
+  const PROFESSIONS = [
+    { id:'doctor',         word:'DOCTOR',         gender:'f', img:'https://images.pexels.com/photos/5407222/pexels-photo-5407222.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'cook',           word:'COOK',           gender:'f', img:'https://images.pexels.com/photos/8590707/pexels-photo-8590707.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'dancer',         word:'DANCER',         gender:'m', img:'https://images.pexels.com/photos/6968918/pexels-photo-6968918.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'actor',          word:'ACTOR',          gender:'f', img:'https://images.pexels.com/photos/38024967/pexels-photo-38024967.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'hairdresser',    word:'HAIRDRESSER',    gender:'f', img:'https://images.pexels.com/photos/3993310/pexels-photo-3993310.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'dentist',        word:'DENTIST',        gender:'m', img:'https://images.pexels.com/photos/32205053/pexels-photo-32205053.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'police',         word:'POLICE OFFICER', gender:'f', img:'https://images.pexels.com/photos/28849533/pexels-photo-28849533.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'painter',        word:'PAINTER',        gender:'m', img:'https://images.pexels.com/photos/18888497/pexels-photo-18888497.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'fireman',        word:'FIREMAN',        gender:'m', img:'https://images.pexels.com/photos/7155779/pexels-photo-7155779.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'businessman',    word:'BUSINESSMAN',    gender:'m', img:'https://images.pexels.com/photos/17582358/pexels-photo-17582358.jpeg?auto=compress&cs=tinysrgb&w=600' },
+    { id:'singer',         word:'SINGER',         gender:'f', img:'https://images.pexels.com/photos/7715788/pexels-photo-7715788.jpeg?auto=compress&cs=tinysrgb&w=600' }
+  ];
+
+  const TOTAL = PROFESSIONS.length;
+  const MAX_LIVES = 3;
+
+  let roundOrder = [];
+  let roundIndex = 0;
+  let currentTarget = null;
+  let matched = new Set();
+  let lives = MAX_LIVES;
+  let boardLocked = false;
+  let wrongAttempts = 0;
+  let voiceCorrectCount = 0;
+  let elapsedSeconds = 0;
+  let timerHandle = null;
+  let gameOver = false;
+
+  const screens = {
+    welcome: document.getElementById('screen-welcome'),
+    activity: document.getElementById('screen-activity'),
+    final: document.getElementById('screen-final')
+  };
+
+  const heartsRow = document.getElementById('hearts-row');
+  const timerValue = document.getElementById('timer-value');
+  const scoreValue = document.getElementById('score-value');
+  const qCount = document.getElementById('q-count');
+  const photoStage = document.getElementById('photo-stage');
+  const photoImg = document.getElementById('photo-img');
+  const photoListen = document.getElementById('photo-listen');
+  const wordBank = document.getElementById('word-bank');
+  const recordPanel = document.getElementById('record-panel');
+  const recordWord = document.getElementById('record-word');
+  const btnRecord = document.getElementById('btn-record');
+  const recordStatus = document.getElementById('record-status');
+  const recordAudio = document.getElementById('record-audio');
+  const recordVerdict = document.getElementById('record-verdict');
+  const btnContinue = document.getElementById('btn-continue');
+  const btnStart = document.getElementById('btn-start');
+  const btnRetry = document.getElementById('btn-retry');
+
+  /* ---------------- Natural human-voice pronunciation (StreamElements neural voice, gender-matched) ---------------- */
+  const ttsAudio = document.getElementById('tts-audio');
+  let neuralOk = true;
+
+  let bestVoiceF = null, bestVoiceM = null;
+  function pickBestVoice(gender){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if(!voices.length) return null;
+    const usVoices = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+    const femaleNames = [/Google US English/i, /Samantha/i, /Natural/i, /Aria/i, /Jenny/i, /Microsoft.*Online.*English/i, /Zira/i];
+    const maleNames = [/Matthew/i, /Daniel/i, /Alex/i, /Fred/i, /David/i, /Tom/i, /Justin/i, /Guy/i, /Mark/i];
+    const names = gender === 'm' ? maleNames : femaleNames;
+    for(const rx of names){
+      const v = usVoices.find(v => rx.test(v.name));
+      if(v) return v;
+    }
+    if(usVoices.length) return usVoices[0];
+    const anyEn = voices.find(v => v.lang && v.lang.startsWith('en'));
+    return anyEn || voices[0];
+  }
+  if('speechSynthesis' in window){
+    bestVoiceF = pickBestVoice('f');
+    bestVoiceM = pickBestVoice('m');
+    window.speechSynthesis.onvoiceschanged = function(){
+      bestVoiceF = pickBestVoice('f');
+      bestVoiceM = pickBestVoice('m');
+    };
+  }
+
+  function fallbackSpeak(text, gender, onEnd){
+    if(!('speechSynthesis' in window)){ if(onEnd) onEnd(); return; }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    const v = gender === 'm' ? bestVoiceM : bestVoiceF;
+    if(v) utter.voice = v;
+    utter.rate = 0.9;
+    utter.pitch = gender === 'm' ? 0.92 : 1.05;
+    utter.volume = 1;
+    utter.onend = function(){ if(onEnd) onEnd(); };
+    utter.onerror = function(){ if(onEnd) onEnd(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speakText(text, gender, onEnd, btnEl){
+    let finished = false;
+    const finish = function(){
+      if(finished) return;
+      finished = true;
+      if(btnEl) btnEl.classList.remove('speaking');
+      if(onEnd) onEnd();
+    };
+    if(!neuralOk){ fallbackSpeak(text, gender, finish); return; }
+
+    const voiceName = gender === 'm' ? 'Matthew' : 'Joanna';
+    const url = 'https://api.streamelements.com/kappa/v2/speech?voice=' + voiceName + '&text=' + encodeURIComponent(text);
+
+    let settled = false;
+    const safety = setTimeout(function(){
+      if(!settled){ settled = true; neuralOk = false; try{ ttsAudio.pause(); }catch(e){} fallbackSpeak(text, gender, finish); }
+    }, 3500);
+
+    ttsAudio.onended = function(){ if(settled) return; settled = true; clearTimeout(safety); finish(); };
+    ttsAudio.onerror = function(){ if(settled) return; settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, gender, finish); };
+
+    try{
+      ttsAudio.src = url;
+      const p = ttsAudio.play();
+      if(p && p.catch){
+        p.catch(function(){ if(settled) return; settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, gender, finish); });
+      }
+    }catch(e){
+      if(!settled){ settled = true; clearTimeout(safety); neuralOk = false; fallbackSpeak(text, gender, finish); }
+    }
+  }
+
+  /* ---------------- Speech recognition: grades the student's recorded pronunciation ---------------- */
+  const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const supportsRecognition = !!SpeechRecognitionAPI;
+  let recognition = null;
+  if(supportsRecognition){
+    recognition = new SpeechRecognitionAPI();
+    recognition.lang = 'en-US';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 5;
+  }
+
+  function normalize(s){ return (s || '').toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g,' ').trim(); }
+
+  function isPronunciationCorrect(transcript, prof){
+    const said = normalize(transcript);
+    const target = normalize(prof.word);
+    if(!said) return false;
+    if(said.indexOf(target) !== -1) return true;
+    const words = said.split(' ');
+    return words.indexOf(target) !== -1;
+  }
+
+  /* ---------------- Mic recording ---------------- */
+  let mediaRecorder = null, recordedChunks = [], micStream = null, isRecording = false;
+
+  function stopMicStream(){
+    if(micStream){ micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+  }
+
+  function startRecordingWithGrading(prof, onDone){
+    let audioUrl = null;
+    let recorderReady = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined');
+    let settled = false;
+    let gradeResult = undefined;
+
+    function settle(){
+      if(settled) return;
+      settled = true;
+      clearTimeout(hardSafety);
+      if(gradeResult === undefined) gradeResult = null;
+      onDone({ ok: gradeResult, audioUrl: audioUrl });
+    }
+    function maybeFinish(){
+      if(settled) return;
+      if(audioUrl === null && recorderReady) return;
+      if(gradeResult === undefined) return;
+      settle();
+    }
+    function finishWithAudio(url){ audioUrl = url; maybeFinish(); }
+
+    const hardSafety = setTimeout(function(){
+      try{ if(recognition) recognition.abort(); }catch(e){}
+      try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); }catch(e){}
+      stopMicStream();
+      settle();
+    }, 7000);
+
+    if(recorderReady){
+      navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+        micStream = stream;
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = function(e){ if(e.data && e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = function(){
+          let url = null;
+          if(recordedChunks.length){ url = URL.createObjectURL(new Blob(recordedChunks, { type:'audio/webm' })); }
+          stopMicStream();
+          finishWithAudio(url);
+        };
+        mediaRecorder.start();
+      }).catch(function(){
+        recorderReady = false;
+        finishWithAudio(null);
+      });
+    } else {
+      finishWithAudio(null);
+    }
+
+    if(supportsRecognition){
+      let gotResult = false;
+      recognition.onresult = function(event){
+        gotResult = true;
+        const results = event.results[0];
+        const alternatives = [];
+        for(let i = 0; i < results.length; i++){ alternatives.push(results[i].transcript); }
+        gradeResult = alternatives.some(t => isPronunciationCorrect(t, prof));
+        try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else stopMicStream(); }catch(e){ stopMicStream(); }
+        maybeFinish();
+      };
+      recognition.onerror = function(){
+        if(!gotResult){
+          gradeResult = null;
+          try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else stopMicStream(); }catch(e){ stopMicStream(); }
+          maybeFinish();
+        }
+      };
+      recognition.onend = function(){
+        if(!gotResult){
+          gradeResult = null;
+          try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else stopMicStream(); }catch(e){ stopMicStream(); }
+          maybeFinish();
+        }
+      };
+      try{ recognition.start(); }catch(e){ gradeResult = null; }
+    } else {
+      setTimeout(function(){
+        gradeResult = null;
+        try{ if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); else stopMicStream(); }catch(e){ stopMicStream(); }
+        maybeFinish();
+      }, 2600);
+    }
+  }
+
+  function resetRecordPanel(){
+    recordPanel.classList.remove('show');
+    recordAudio.style.display = 'none';
+    recordAudio.removeAttribute('src');
+    recordStatus.textContent = '';
+    recordVerdict.className = 'record-verdict';
+    recordVerdict.innerHTML = '';
+    btnRecord.textContent = '● Grabar mi voz';
+    btnRecord.classList.remove('recording');
+    btnRecord.disabled = false;
+    isRecording = false;
+    if(mediaRecorder && mediaRecorder.state !== 'inactive'){
+      try{ mediaRecorder.stop(); }catch(e){}
+    }
+    stopMicStream();
+  }
+
+  btnRecord.addEventListener('click', function(){
+    if(!currentTarget || isRecording) return;
+    isRecording = true;
+    btnRecord.textContent = '● Grabando…';
+    btnRecord.classList.add('recording');
+    btnRecord.disabled = true;
+    recordStatus.textContent = 'Habla ahora…';
+    recordVerdict.className = 'record-verdict';
+    recordVerdict.innerHTML = '';
+
+    startRecordingWithGrading(currentTarget, function(result){
+      isRecording = false;
+      btnRecord.classList.remove('recording');
+      btnRecord.textContent = '● Grabar de nuevo';
+      btnRecord.disabled = false;
+      recordStatus.textContent = '';
+
+      if(result.audioUrl){
+        recordAudio.src = result.audioUrl;
+        recordAudio.style.display = 'block';
+      }
+
+      if(result.ok === true){
+        if(!currentTarget.voiceGraded){ voiceCorrectCount++; currentTarget.voiceGraded = true; }
+        recordVerdict.className = 'record-verdict show correct';
+        recordVerdict.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>¡Muy bien! Pronunciación correcta.';
+      } else if(result.ok === false){
+        recordVerdict.className = 'record-verdict show incorrect';
+        recordVerdict.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 16.5h.01M12 3l9 16H3L12 3z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No sonó como "' + currentTarget.word + '". ¡Inténtalo otra vez!';
+      } else {
+        recordVerdict.className = 'record-verdict show correct';
+        recordVerdict.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Grabación guardada. Escúchala y compárala con "' + currentTarget.word + '".';
+      }
+    });
+  });
+
+  /* ---------------- Helpers ---------------- */
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+
+  function formatTime(sec){
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+
+  function startTimer(){
+    stopTimer();
+    elapsedSeconds = 0;
+    timerValue.textContent = formatTime(0);
+    timerHandle = setInterval(function(){
+      elapsedSeconds++;
+      timerValue.textContent = formatTime(elapsedSeconds);
+    }, 1000);
+  }
+  function stopTimer(){
+    if(timerHandle){ clearInterval(timerHandle); timerHandle = null; }
+  }
+
+  function renderHearts(){
+    heartsRow.innerHTML = '';
+    for(let i = 0; i < MAX_LIVES; i++){
+      const filled = i < lives;
+      const span = document.createElement('span');
+      span.className = 'heart-icon';
+      span.innerHTML = filled
+        ? '<svg viewBox="0 0 24 24" fill="#F1414D"><path d="M12 21s-7.5-4.7-10-9.3C.5 8.4 2.3 5 5.9 5c2 0 3.4 1 4.6 2.6C11.7 6 13.1 5 15.1 5c3.6 0 5.4 3.4 3.9 6.7C19.5 16.3 12 21 12 21z"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.7-10-9.3C.5 8.4 2.3 5 5.9 5c2 0 3.4 1 4.6 2.6C11.7 6 13.1 5 15.1 5c3.6 0 5.4 3.4 3.9 6.7C19.5 16.3 12 21 12 21z" stroke="#8B7F81" stroke-width="1.6"/></svg>';
+      heartsRow.appendChild(span);
+    }
+  }
+
+  function loseHeart(){
+    lives = Math.max(0, lives - 1);
+    renderHearts();
+    const icons = heartsRow.querySelectorAll('.heart-icon');
+    if(icons[lives]) icons[lives].classList.add('lost');
+  }
+
+  /* ---------------- Rendering ---------------- */
+  function renderWordBank(){
+    wordBank.innerHTML = '';
+    PROFESSIONS.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isMatched = matched.has(item.id);
+      btn.className = 'tile' + (isMatched ? ' matched' : '');
+      btn.textContent = item.word;
+      btn.disabled = isMatched || boardLocked || gameOver;
+      if(!isMatched){
+        btn.addEventListener('click', function(){ onTileTap(item.id, btn); });
+      }
+      wordBank.appendChild(btn);
+    });
+  }
+
+  function showRound(){
+    if(roundIndex >= roundOrder.length){ return; }
+    currentTarget = roundOrder[roundIndex];
+    photoImg.src = currentTarget.img;
+    photoImg.alt = 'Fotografía real de un(a) ' + currentTarget.word.toLowerCase() + '.';
+    photoStage.classList.remove('pop');
+    void photoStage.offsetWidth;
+    photoStage.classList.add('pop');
+    qCount.textContent = 'ENCONTRADAS: ' + matched.size + ' DE ' + TOTAL;
+    renderWordBank();
+  }
+
+  photoListen.addEventListener('click', function(){
+    if(!currentTarget) return;
+    photoListen.classList.add('speaking');
+    speakText(currentTarget.word.toLowerCase(), currentTarget.gender, null, photoListen);
+  });
+
+  function onTileTap(id, btnEl){
+    if(boardLocked || gameOver || !currentTarget) return;
+
+    if(id === currentTarget.id){
+      matched.add(id);
+      scoreValue.textContent = matched.size;
+      qCount.textContent = 'ENCONTRADAS: ' + matched.size + ' DE ' + TOTAL;
+      renderWordBank();
+
+      boardLocked = true;
+      recordWord.textContent = currentTarget.word;
+      resetRecordPanel();
+      recordPanel.classList.add('show');
+      btnContinue.textContent = (matched.size >= TOTAL) ? 'VER RESULTADOS' : 'SIGUIENTE';
+
+      speakText(currentTarget.word.toLowerCase(), currentTarget.gender);
+    } else {
+      wrongAttempts++;
+      btnEl.classList.add('wrong-flash');
+      setTimeout(function(){ btnEl.classList.remove('wrong-flash'); }, 450);
+      loseHeart();
+      if(lives <= 0){
+        boardLocked = true;
+        setTimeout(function(){ endGame(false); }, 500);
+      }
+    }
+  }
+
+  btnContinue.addEventListener('click', function(){
+    boardLocked = false;
+    recordPanel.classList.remove('show');
+    if(matched.size >= TOTAL){
+      endGame(true);
+    } else {
+      roundIndex++;
+      showRound();
+    }
+  });
+
+  /* ---------------- Start / End game ---------------- */
+  function startGame(){
+    roundOrder = shuffle(PROFESSIONS);
+    roundIndex = 0;
+    matched = new Set();
+    lives = MAX_LIVES;
+    boardLocked = false;
+    gameOver = false;
+    wrongAttempts = 0;
+    voiceCorrectCount = 0;
+    PROFESSIONS.forEach(p => { p.voiceGraded = false; });
+    scoreValue.textContent = 0;
+    renderHearts();
+    resetRecordPanel();
+    startTimer();
+    showRound();
+  }
+
+  function computeLevel(won, wrong, voice){
+    if(!won) return '💪 Sigue Intentando';
+    if(wrong === 0 && voice === TOTAL) return '🏆 Nivel Perfecto';
+    if(wrong <= 2) return '⭐ Muy Buen Nivel';
+    if(wrong <= 5) return '🎯 Buen Intento';
+    return '🌱 Sigue Practicando';
+  }
+
+  function endGame(won){
+    gameOver = true;
+    stopTimer();
+    screens.activity.classList.remove('active');
+    screens.final.classList.add('active');
+
+    const trophyWrap = document.getElementById('trophy-wrap');
+    const finalTitle = document.getElementById('final-title');
+    const finalSub = document.getElementById('final-sub');
+
+    if(won){
+      trophyWrap.classList.remove('lose');
+      finalTitle.textContent = '¡Encontraste todas las profesiones!';
+      finalSub.textContent = 'Completaste el banco de ' + TOTAL + ' palabras.';
+    } else {
+      trophyWrap.classList.add('lose');
+      finalTitle.textContent = 'Se acabaron tus vidas';
+      finalSub.textContent = 'Encontraste ' + matched.size + ' de ' + TOTAL + ' profesiones. ¡Inténtalo de nuevo!';
+    }
+
+    document.getElementById('final-time').textContent = formatTime(elapsedSeconds);
+    document.getElementById('final-found').textContent = matched.size + '/' + TOTAL;
+    document.getElementById('final-voice').textContent = voiceCorrectCount + '/' + TOTAL;
+    document.getElementById('level-badge').textContent = computeLevel(won, wrongAttempts, voiceCorrectCount);
+  }
+
+  btnStart.addEventListener('click', function(){
+    screens.welcome.classList.remove('active');
+    screens.activity.classList.add('active');
+    startGame();
+  });
+
+  btnRetry.addEventListener('click', function(){
+    screens.final.classList.remove('active');
+    screens.activity.classList.add('active');
+    startGame();
+  });
+
+})();
+</script>
+
+</body>
+</html>
